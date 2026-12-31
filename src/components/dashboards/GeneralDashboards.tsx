@@ -3,11 +3,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import AdminDashboard from "./AdminDashboard";
 import AgricolaDashboard from "./AgricolaDashboard";
 import ProductionDashboard from "./ProductionDashboard";
+import { PRODUCCION_HABILITADA } from "@/config/features";
 
 const tabs = [
   { id: "A", label: "Administrador", component: <AdminDashboard /> },
   { id: "B", label: "Agrícola", component: <AgricolaDashboard /> },
-  { id: "C", label: "Producción", component: <ProductionDashboard /> },
+  ...(PRODUCCION_HABILITADA ? [{ id: "C", label: "Producción", component: <ProductionDashboard /> }] : []),
 ];
 
 export default function GeneralDashboard() {

@@ -3,7 +3,7 @@ import PublicRoutes from "./routes/PublicRoutes";
 import AdminRoutes from "./routes/AdminRoutes";
 import AgricolaRoutes from "./routes/AgricolaRoutes";
 import CalidadRoutes from "./routes/CalidadRoutes";
-import ProduccionRoutes from "./routes/ProduccionRoutes";
+// import ProduccionRoutes from "./routes/ProduccionRoutes";
 import RecursosRoutes from "./routes/RecursosRoutes";
 import BodegaRoutes from "./routes/BodegaRoutes"
 
@@ -15,7 +15,7 @@ export default function AppRouter() {
                 {AdminRoutes()}
                 {AgricolaRoutes()}
                 {CalidadRoutes()}
-                {ProduccionRoutes()}
+                {/* {ProduccionRoutes()} */}
                 {RecursosRoutes()}
                 {BodegaRoutes()}
             </Routes>

@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { usePermissions } from "@/hooks/usePermissions";
 import NavLinkComponent from "./utilities-components/NavLinkComponent";
+import { PRODUCCION_HABILITADA } from "@/config/features";
 
 export default function Navegation() {
   const { hasPermission } = usePermissions();
@@ -139,7 +140,7 @@ export default function Navegation() {
         </NavLinkComponent>
       )}
 
-      {hasPermission("see plans production") && (
+      {PRODUCCION_HABILITADA && hasPermission("see plans production") && (
         <NavLinkComponent
           url="/planes-produccion"
           text="Plan Semanal Producción"
@@ -148,13 +149,13 @@ export default function Navegation() {
         </NavLinkComponent>
       )}
 
-      {hasPermission('see draft planification') && (
+      {PRODUCCION_HABILITADA && hasPermission('see draft planification') && (
         <NavLinkComponent url="/planificador-produccion" text="Planificador Producción">
           <ChartPie />
         </NavLinkComponent>
       )}
 
-      {hasPermission("administrate production performances") && (
+      {PRODUCCION_HABILITADA && hasPermission("administrate production performances") && (
         <>
           <NavLinkComponent url="/lineas-skus" text="Lineas & SKUS">
             <ChartLine />
@@ -170,14 +171,14 @@ export default function Navegation() {
         </>
       )}
 
-      {hasPermission('see skus') && (
+      {PRODUCCION_HABILITADA && hasPermission('see skus') && (
         <NavLinkComponent url="/skus" text="Sku's">
           <ChartBarIncreasing />
         </NavLinkComponent>
 
       )}
 
-      {hasPermission("see daily production graphics") && (
+      {PRODUCCION_HABILITADA && hasPermission("see daily production graphics") && (
         <NavLinkComponent url="/graficas-diarias" text="Gráficas Diarias">
           <ChartNoAxesCombined />
         </NavLinkComponent>
@@ -201,7 +202,7 @@ export default function Navegation() {
         </NavLinkComponent>
       )}
 
-      {hasPermission('see raw material items') && (
+      {PRODUCCION_HABILITADA && hasPermission('see raw material items') && (
         <NavLinkComponent url="/materia-prima" text="Materia Prima">
           <Apple />
         </NavLinkComponent>

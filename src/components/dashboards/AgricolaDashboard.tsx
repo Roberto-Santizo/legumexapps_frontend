@@ -12,6 +12,7 @@ import FinishedTasksCrop from "@/components/dashboard-agricola/FinishedTasksCrop
 import Spinner from "../utilities-components/Spinner";
 import ProductionDashboard from "./ProductionDashboard";
 import LotesValidation from "../dashboard-agricola/LotesValidation";
+import { PRODUCCION_HABILITADA } from "@/config/features";
 
 export default function AgricolaDashboard() {
   const navigate = useNavigate();
@@ -26,7 +27,7 @@ export default function AgricolaDashboard() {
     <div>
       <h1 className="text-xl xl:text-5xl font-bold mb-10 text-center xl:text-left">Dashboard Agricola</h1>
 
-      {hasPermission('see multiple dashboards') && (
+      {PRODUCCION_HABILITADA && hasPermission('see multiple dashboards') && (
         <div className="flex justify-end gap-5">
           <button onClick={() => setDashboard('A')} className={`${dashboard === 'A' ? 'bg-indigo-600' : 'bg-indigo-500 hover:bg-indigo-600'} button `}>
             Dashboard Agricola
